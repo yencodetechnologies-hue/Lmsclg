@@ -14,7 +14,7 @@ services:
       DB_DRIVER: mongo
       MONGODB_URI: mongodb://mongo:27017/kims_methodder
       JWT_SECRET: change-me-to-a-long-random-secret
-      CLIENT_ORIGIN: http://localhost:5173
+      CLIENT_ORIGIN: http://localhost:5173,http://lmsclg-frontend.yencode.in,https://lmsclg-frontend.yencode.in
       AUTO_SEED: "true"
     volumes: [./backend:/app]
     ports: ["5000:5000"]

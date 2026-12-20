@@ -30,7 +30,15 @@ const clean = (d) => { if (!d) return d; const { _id, ...rest } = d; void _id; r
 
 export const mongoDriver = {
   name: 'mongo',
-  async connect(uri) { mongoose.set('strictQuery', true); await mongoose.connect(uri); return this },
+  async connect(uri) {
+    mongoose.set('strictQuery', true)
+    await mongoose.connect(uri, {
+      serverSelectionTimeoutMS: 30000,
+      // Prefer IPv4 — some VPS hosts fail Atlas TLS over broken IPv6 paths (alert 80).
+      family: 4,
+    })
+    return this
+  },
   async disconnect() { await mongoose.disconnect() },
   async all(coll, filter = {}) { return (await models[coll].find(filter).lean()).map(clean) },
   async get(coll, id) { return clean(await models[coll].findOne({ id }).lean()) },
