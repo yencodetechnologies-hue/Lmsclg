@@ -5,7 +5,7 @@ on:
     branches:
       - "main"
     paths:
-      - "frontend/**"
+      - "backend/**"
       - ".github/workflows/yc-lmsclg-web.yml"
 
 permissions:
@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: "frontend"
+        working-directory: "backend"
     steps:
       - name: Checkout
         uses: actions/checkout@v4
