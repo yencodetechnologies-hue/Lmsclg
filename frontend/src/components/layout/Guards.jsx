@@ -1,7 +1,7 @@
 import { Navigate, Outlet, useLocation } from 'react-router-dom'
 import { useAuth } from '../../hooks/useAuth.js'
 import { usePermissions } from '../../hooks/usePermissions.js'
-import { portalFor } from '../../data/permissions.js'
+import { homeFor, portalFor } from '../../data/permissions.js'
 
 // Requires a signed-in session
 export function ProtectedRoute() {
@@ -14,7 +14,7 @@ export function ProtectedRoute() {
 // Restricts a branch of routes to one portal (admin / faculty / student)
 export function RoleGuard({ portal }) {
   const { session } = useAuth()
-  if (portalFor(session.role) !== portal) return <Navigate to="/unauthorized" replace />
+  if (portalFor(session.role) !== portal) return <Navigate to={homeFor(session.role)} replace />
   return <Outlet />
 }
 

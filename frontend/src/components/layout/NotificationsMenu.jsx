@@ -37,7 +37,7 @@ export default function NotificationsMenu() {
         {unread.length > 0 && <span className="absolute right-1.5 top-1.5 grid h-4 min-w-4 place-items-center rounded-full bg-rose-500 px-1 text-[10px] font-bold text-white ring-2 ring-slate-50">{unread.length > 9 ? '9+' : unread.length}</span>}
       </button>
       {open && (
-        <div className="animate-fade-up absolute right-0 z-50 mt-2 w-[min(22rem,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl">
+        <div className="animate-fade-up absolute right-0 z-[60] mt-2 w-[min(22rem,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl max-sm:fixed max-sm:inset-x-4 max-sm:right-auto max-sm:top-[76px] max-sm:mt-0 max-sm:w-auto">
           <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3">
             <p className="font-bold text-pine">Notifications</p>
             {unread.length > 0 && <button onClick={markAllRead} className="inline-flex items-center gap-1 text-xs font-semibold text-brand-700 hover:underline"><CheckCheck size={14} /> Mark all read</button>}

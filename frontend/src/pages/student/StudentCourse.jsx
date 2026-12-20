@@ -50,7 +50,7 @@ export default function StudentCourse() {
       <Link to="/student/learning" className="mb-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700 hover:underline"><ArrowLeft size={16} /> My courses</Link>
       <section className="card mb-5 flex flex-col gap-5 p-5 sm:flex-row sm:items-center sm:p-6">
         <Ring value={p.pct} size={76} />
-        <div className="min-w-0 flex-1"><div className="flex flex-wrap items-center gap-2"><h1 className="text-2xl font-bold text-pine">{c.name}</h1><Badge>{p.status}</Badge></div><p className="text-slate-500">{M.subjects[c.subjectId]?.name} · {c.durationWeeks} weeks · {p.done}/{p.mats.length} materials · {hm(p.minutes)} spent</p>{c.description && <p className="mt-1 text-sm text-slate-600">{c.description}</p>}</div>
+        <div className="min-w-0 flex-1"><div className="flex flex-wrap items-center gap-2"><h1 className="text-[26px] font-bold tracking-tight text-pine sm:text-[30px]">{c.name}</h1><Badge>{p.status}</Badge></div><p className="text-slate-500">{M.subjects[c.subjectId]?.name} · {c.durationWeeks} weeks · {p.done}/{p.mats.length} materials · {hm(p.minutes)} spent</p>{c.description && <p className="mt-1 text-sm text-slate-600">{c.description}</p>}</div>
         <div className="flex items-center gap-3 rounded-2xl bg-slate-50 p-3"><Avatar name={f?.name} size="sm" /><div><p className="text-xs text-slate-500">Faculty</p><p className="font-semibold text-pine">{f?.name}</p><p className="text-xs text-slate-500">{f?.designation}</p></div></div>
       </section>
       <div className="grid gap-5 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">

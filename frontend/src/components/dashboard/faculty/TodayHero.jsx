@@ -92,7 +92,7 @@ export default function TodayHero({ classes, pendingLeaves }) {
   const pendingToday = reqs.reduce((a, r) => a + r.pending, 0)
   const needs = (absentees > 0 ? 1 : 0) + (pendingLeaves > 0 ? 1 : 0)
   return (
-    <section className="relative overflow-hidden rounded-[28px] bg-[linear-gradient(120deg,#d7eee3_0%,#dcefea_40%,#e4eef6_75%,#ece6f6_100%)] p-6 sm:p-8">
+    <section className="hero-panel">
       <div className="pointer-events-none absolute -right-10 -top-10 h-72 w-72 rounded-full bg-white/50 blur-3xl" />
       <p className="relative text-[15px] text-slate-600">{fmtDate(new Date(), { weekday: 'long', day: 'numeric', month: 'long' })}</p>
       <h1 className="relative mt-2 text-[28px] font-bold leading-[1.15] tracking-tight text-pine sm:text-[38px]">{greeting()}.<br />{needs ? `${words[needs]} thing${needs > 1 ? 's' : ''} need${needs > 1 ? '' : 's'} you.` : 'You’re all caught up.'}</h1>

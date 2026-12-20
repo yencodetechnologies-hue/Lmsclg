@@ -18,19 +18,29 @@
   --color-p-pink: #fde6ea;
   --color-p-peach: #fbe7dc;
   --color-p-trend: #e4ecfa;
+  --color-p-blue-border: #c9d8f5;
+  --color-p-green-border: #bfe5cd;
+  --color-p-yellow-border: #efe0a8;
+  --color-p-pink-border: #f5c6cf;
+  --color-p-peach-border: #f2cdb8;
+  --radius-card: 1.5rem;
 }
 
 @layer base {
-  html { -webkit-font-smoothing: antialiased; }
-  body { @apply bg-slate-50 text-ink; }
+  html { -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  body { @apply bg-slate-50 text-ink; overflow-x: clip; }
   ::selection { @apply bg-brand-200; }
   /* Grid/flex children may shrink below their content so long text truncates instead of overflowing */
   .grid > *, .flex > * { min-width: 0; }
   :focus-visible { outline: 2px solid var(--color-brand-500); outline-offset: 2px; }
 }
 
-@utility card { @apply rounded-[24px] border border-slate-200/80 bg-white; }
-@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50; }
+@utility card { @apply rounded-[1.5rem] border border-slate-200/80 bg-white; }
+@utility panel { @apply rounded-[1.5rem] border border-slate-200/80 bg-white p-5 sm:p-6; }
+@utility hero-panel { @apply relative overflow-hidden rounded-[1.5rem] p-6 sm:p-8; background-image: linear-gradient(120deg, #d7eee3 0%, #dcefea 40%, #e4eef6 75%, #ece6f6 100%); }
+@utility section-title { @apply text-[20px] font-bold tracking-tight text-pine; }
+@utility progress-track { @apply flex h-2 overflow-hidden rounded-full bg-slate-200; }
+@utility btn { @apply inline-flex shrink-0 items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50; }
 @utility btn-primary { @apply btn bg-pine text-white hover:bg-pine-700; }
 @utility btn-ghost { @apply btn border border-slate-200 bg-white text-pine hover:bg-slate-50; }
 @utility btn-danger { @apply btn bg-rose-600 text-white hover:bg-rose-700; }

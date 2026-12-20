@@ -51,7 +51,7 @@ export default function MessagesPage() {
   const contacts = picker ? contactsFor(db, session, profile).filter((u) => (u.name + u.tag + u.email).toLowerCase().includes(q.toLowerCase())).slice(0, 60) : []
 
   return (
-    <div className="card grid h-[calc(100dvh-11rem)] min-h-[480px] overflow-hidden md:h-[calc(100vh-8.5rem)] md:grid-cols-[320px_1fr]">
+    <div className="card grid h-[calc(100dvh-11rem)] min-h-[min(480px,70dvh)] overflow-hidden md:h-[calc(100dvh-8.5rem)] md:grid-cols-[320px_minmax(0,1fr)]">
       <aside className={`flex min-h-0 flex-col border-r border-slate-100 ${mobileThread ? 'hidden md:flex' : 'flex'}`}>
         <div className="flex items-center justify-between px-5 py-4">
           <p className="text-lg font-bold text-pine">Messages</p>

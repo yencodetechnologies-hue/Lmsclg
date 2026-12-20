@@ -85,13 +85,13 @@ export default function FacultyDashboard() {
       <ScheduleBoard faculty={profile} />
 
       <div className="grid gap-6 xl:grid-cols-[minmax(0,1.9fr)_minmax(0,1fr)]">
-        <section className="min-w-0 rounded-[28px] bg-p-trend p-5 sm:p-8">
-          <div className="flex items-start justify-between"><h2 className="text-[24px] font-bold tracking-tight text-pine">Time Spent Trend</h2><Link to="/reports" className="inline-flex items-center gap-1 font-semibold text-pine hover:underline">View all <ChevronRight size={16} /></Link></div>
+        <section className="min-w-0 rounded-[1.5rem] bg-p-trend p-5 sm:p-6">
+          <div className="flex items-start justify-between gap-3"><h2 className="section-title">Time Spent Trend</h2><Link to="/reports" className="inline-flex shrink-0 items-center gap-1 font-semibold text-pine hover:underline">View all <ChevronRight size={16} /></Link></div>
           <div className="mt-3 flex flex-wrap gap-8"><div><p className="text-[28px] font-bold text-pine">{hm(total)}</p><p className="text-[15px] text-slate-600">Total in this period</p></div><div><p className="text-[28px] font-bold text-pine">{hm(busiest.minutes)}</p><p className="text-[15px] text-slate-600">Busiest day · {fmtDate(busiest.date, { day: '2-digit', month: 'short' })}</p></div></div>
           <div className="mt-6"><TrendChart data={trend} /></div>
         </section>
-        <section className="rounded-[28px] bg-[#fbe5d6] p-5 sm:p-8">
-          <h2 className="mb-4 text-[24px] font-bold tracking-tight text-pine">Quick Links</h2>
+        <section className="rounded-[1.5rem] bg-p-peach p-5 sm:p-6">
+          <h2 className="section-title mb-4">Quick Links</h2>
           <ul className="space-y-1">{quick.map(({ title, sub, icon: I, tint, to, badge }) => (
             <li key={title}><Link to={to} className="group flex items-center gap-4 rounded-2xl p-3 transition hover:bg-white/60">
               <span className={`grid h-12 w-12 shrink-0 place-items-center rounded-xl ${tint}`}><I size={20} /></span>
@@ -103,7 +103,7 @@ export default function FacultyDashboard() {
       </div>
 
       <section>
-        <div className="mb-4 flex items-center justify-between"><h2 className="text-[24px] font-bold tracking-tight text-pine">Courses</h2><Link to="/courses" className="inline-flex items-center gap-1 font-semibold text-pine hover:underline">View all <ChevronRight size={16} /></Link></div>
+        <div className="mb-4 flex items-center justify-between gap-3"><h2 className="section-title">Courses</h2><Link to="/courses" className="inline-flex shrink-0 items-center gap-1 font-semibold text-pine hover:underline">View all <ChevronRight size={16} /></Link></div>
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {sc.courses.slice(0, 4).map((c) => (
             <div key={c.id} className="overflow-hidden rounded-3xl bg-p-trend">
@@ -115,18 +115,18 @@ export default function FacultyDashboard() {
       </section>
 
       <div className="grid gap-6 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
-        <section className="rounded-[28px] border border-slate-200/80 bg-white p-5 sm:p-8">
-          <div className="mb-5 flex items-center justify-between"><h2 className="text-[24px] font-bold tracking-tight text-pine">Chapter-Wise Progress</h2><Link to="/chapters" className="inline-flex items-center gap-1 font-semibold text-pine hover:underline">View all <ChevronRight size={16} /></Link></div>
+        <section className="panel">
+          <div className="mb-5 flex items-center justify-between gap-3"><h2 className="section-title">Chapter-Wise Progress</h2><Link to="/chapters" className="inline-flex shrink-0 items-center gap-1 font-semibold text-pine hover:underline">View all <ChevronRight size={16} /></Link></div>
           <div className="grid gap-4 lg:grid-cols-2">{chapters.map((ch) => <ChapterCard key={ch.id} ch={ch} />)}</div>
         </section>
-        <section className="rounded-[28px] border border-slate-200/80 bg-white p-5 sm:p-8">
-          <div className="mb-4 flex items-center justify-between"><h2 className="text-[22px] font-bold tracking-tight text-pine">News</h2><Link to="/news" className="inline-flex items-center gap-1 font-semibold text-pine hover:underline">View all <ChevronRight size={16} /></Link></div>
+        <section className="panel">
+          <div className="mb-4 flex items-center justify-between gap-3"><h2 className="section-title">News</h2><Link to="/news" className="inline-flex shrink-0 items-center gap-1 font-semibold text-pine hover:underline">View all <ChevronRight size={16} /></Link></div>
           <ul className="divide-y divide-slate-100">{news.map((n) => <li key={n.id}><Link to={`/news/${n.id}`} className="group flex items-center gap-3 py-3"><span className={`h-12 w-12 shrink-0 rounded-xl bg-gradient-to-br ${n.banner}`} /><span className="min-w-0"><span className="block truncate font-semibold text-pine group-hover:underline">{n.title}</span><span className="text-xs text-slate-500">{n.category} · {fmtDate(n.publishAt)}</span></span></Link></li>)}</ul>
         </section>
       </div>
 
-      <section id="exams" className="scroll-mt-24 rounded-[28px] border border-slate-200/80 bg-white p-5 sm:p-8">
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-3"><h2 className="text-[24px] font-bold tracking-tight text-pine">Recent Exams</h2><Link to="/examinations" className="btn-primary"><ExternalLink size={17} /> View All Exams</Link></div>
+      <section id="exams" className="panel scroll-mt-24">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3"><h2 className="section-title">Recent Exams</h2><Link to="/examinations" className="btn-primary"><ExternalLink size={16} /> View All Exams</Link></div>
         {!exams.length ? <p className="py-12 text-center text-[17px] text-slate-500">No recent exams found</p> : (
           <div className="grid gap-3 md:grid-cols-2">{exams.map((e) => { const s = examSummary(db, e.id); return (
             <Link key={e.id} to="/examinations" className="flex items-center gap-4 rounded-2xl bg-slate-50 p-4 transition hover:bg-pine-50"><Ring value={s.avg} size={52} /><div className="min-w-0 flex-1"><p className="truncate font-semibold text-pine">{e.name}</p><p className="text-sm text-slate-500">{fmtDate(e.date)} · {s.count} students · pass {s.passRate}%</p></div><Badge>{e.status}</Badge></Link>
@@ -134,20 +134,20 @@ export default function FacultyDashboard() {
         )}
       </section>
 
-      <section className="rounded-[28px] border border-slate-200/80 bg-white p-5 sm:p-8">
+      <section className="panel">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-[24px] font-bold tracking-tight text-pine">Student Progress</h2>
-          <div className="flex gap-2.5">
+          <h2 className="section-title">Student Progress</h2>
+          <div className="flex flex-wrap gap-2.5">
             <SortMenu value={sort} onChange={setSort} />
-            <button className="btn-primary" onClick={() => downloadCsv(`student-progress-${new Date().toISOString().slice(0, 10)}`, rows, [{ label: 'Name', key: 'name' }, { label: 'Roll No', key: 'roll' }, { label: 'Batch', value: (s) => M.batches[s.batchId]?.code }, { label: 'Status', value: (s) => L[s.id].status }, { label: 'Progress %', value: (s) => L[s.id].pct }, { label: 'Time spent', value: (s) => hm(L[s.id].minutes) }, { label: 'Last access', value: (s) => L[s.id].lastAccess || '—' }])}><Download size={17} /> Export</button>
+            <button className="btn-primary" onClick={() => downloadCsv(`student-progress-${new Date().toISOString().slice(0, 10)}`, rows, [{ label: 'Name', key: 'name' }, { label: 'Roll No', key: 'roll' }, { label: 'Batch', value: (s) => M.batches[s.batchId]?.code }, { label: 'Status', value: (s) => L[s.id].status }, { label: 'Progress %', value: (s) => L[s.id].pct }, { label: 'Time spent', value: (s) => hm(L[s.id].minutes) }, { label: 'Last access', value: (s) => L[s.id].lastAccess || '—' }])}><Download size={16} /> Export</button>
           </div>
         </div>
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {shown.map((s) => (
             <button key={s.id} onClick={() => nav(`/students/${s.id}`)} className="group flex items-start gap-4 rounded-3xl bg-slate-50 p-5 text-left transition hover:bg-pine-50">
               <Ring value={L[s.id].pct} />
-              <span className="min-w-0 flex-1"><span className="block truncate text-[17px] font-bold uppercase text-pine">{s.name}</span><span className="block text-[15px] text-slate-600">{s.roll} · {hm(L[s.id].minutes)}</span><span className="mt-1.5 inline-block rounded-md bg-[#c9d6a3] px-2 py-0.5 text-[14px] font-semibold text-pine">{sc.courses.find((c) => c.batchIds.includes(s.batchId))?.name ?? M.batches[s.batchId]?.code}</span></span>
-              <span className="grid h-7 w-7 place-items-center rounded-full bg-white text-pine shadow-sm transition group-hover:translate-x-0.5"><ChevronRight size={16} /></span>
+              <span className="min-w-0 flex-1"><span className="block truncate text-[17px] font-bold uppercase text-pine">{s.name}</span><span className="block text-[15px] text-slate-600">{s.roll} · {hm(L[s.id].minutes)}</span><span className="mt-1.5 inline-block rounded-md bg-brand-100 px-2 py-0.5 text-[14px] font-semibold text-pine">{sc.courses.find((c) => c.batchIds.includes(s.batchId))?.name ?? M.batches[s.batchId]?.code}</span></span>
+              <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-white text-pine shadow-sm transition group-hover:translate-x-0.5"><ChevronRight size={16} /></span>
             </button>
           ))}
         </div>
@@ -169,7 +169,7 @@ export function ChapterCard({ ch }) {
   return (
     <div className="rounded-3xl bg-slate-50 p-5">
       <div className="flex items-start gap-4"><Ring value={p(ch.completed)} /><p className="pt-2 text-[16px] font-semibold text-pine">{ch.title}</p></div>
-      <div className="mt-5 flex h-2 overflow-hidden rounded-full bg-[#f9a8b4]"><div className="bg-emerald-500" style={{ width: `${p(ch.completed)}%` }} /><div className="bg-amber-400" style={{ width: `${p(ch.inProgress)}%` }} /></div>
+      <div className="progress-track mt-5"><div className="bg-emerald-500" style={{ width: `${p(ch.completed)}%` }} /><div className="bg-amber-400" style={{ width: `${p(ch.inProgress)}%` }} /></div>
       <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
         {[['Completed', ch.completed], ['In Progress', ch.inProgress], ['Not Started', ch.notStarted]].map(([l, n]) => <div key={l}><p className="text-[14px] text-slate-500">{l}</p><p className="text-[15px] text-slate-700"><b className="text-pine">{n}</b> ({p(n)}%)</p></div>)}
         <div><p className="text-[14px] text-slate-500">Avg Time Spent</p><p className="text-[15px] font-bold text-pine">{hm(ch.avgMinutes)}</p></div>

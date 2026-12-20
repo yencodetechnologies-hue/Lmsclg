@@ -57,7 +57,7 @@ export default function CoursesPage({ scope }) {
               <div className="flex items-start gap-4 bg-p-trend p-5"><span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-amber-400 to-orange-600 text-white"><Stethoscope size={22} /></span><div className="min-w-0"><p className="font-bold text-pine group-hover:underline">{c.name}</p><p className="text-sm text-slate-500">{M.subjects[c.subjectId]?.phase} · {c.batchIds.map((b) => M.batches[b]?.code).join(', ')}</p></div></div>
               <div className="flex-1 p-5">
                 <p className="text-sm text-slate-500">{M.faculty[c.facultyId]?.name} · {db.chapters.filter((x) => x.courseId === c.id).length} chapters · {p.materials} materials</p>
-                <div className="mt-3 flex h-2 overflow-hidden rounded-full bg-[#f9a8b4]"><div className="bg-emerald-500" style={{ width: `${p.total ? (p.completed / p.total) * 100 : 0}%` }} /><div className="bg-amber-400" style={{ width: `${p.total ? (p.inProgress / p.total) * 100 : 0}%` }} /></div>
+                <div className="progress-track mt-3"><div className="bg-emerald-500" style={{ width: `${p.total ? (p.completed / p.total) * 100 : 0}%` }} /><div className="bg-amber-400" style={{ width: `${p.total ? (p.inProgress / p.total) * 100 : 0}%` }} /></div>
                 <p className="mt-2 flex justify-between text-xs text-slate-500"><span>{p.completed} completed · {p.inProgress} in progress · {p.notStarted} not started</span><span>{done}%</span></p>
               </div>
               <div className="flex items-center justify-between border-t border-slate-100 px-5 py-3"><Badge>{c.status}</Badge><span className="text-sm font-semibold text-pine">Open →</span></div>

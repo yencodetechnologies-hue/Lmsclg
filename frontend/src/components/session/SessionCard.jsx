@@ -5,10 +5,10 @@ import { useStore } from '../../hooks/useStore.js'
 import { SessionActionButtons } from './SessionActions.jsx'
 
 export const TYPE_STYLE = {
-  Clinical: { dot: 'bg-[#e8704a]', text: 'text-[#b4441f]', card: 'bg-[#fbe7dc] border-[#f2cdb8]' },
-  Theory: { dot: 'bg-[#4f7be8]', text: 'text-[#2f56b8]', card: 'bg-[#e6eefc] border-[#c9d8f5]' },
-  Practical: { dot: 'bg-[#2f9e6d]', text: 'text-[#1d7550]', card: 'bg-[#e3f5ea] border-[#bfe5cd]' },
-  Exam: { dot: 'bg-[#a855f7]', text: 'text-[#7e22ce]', card: 'bg-violet-50 border-violet-200' },
+  Clinical: { dot: 'bg-orange-500', text: 'text-orange-800', card: 'bg-p-peach border-p-peach-border' },
+  Theory: { dot: 'bg-blue-500', text: 'text-blue-800', card: 'bg-p-blue border-p-blue-border' },
+  Practical: { dot: 'bg-emerald-600', text: 'text-emerald-800', card: 'bg-p-green border-p-green-border' },
+  Exam: { dot: 'bg-violet-500', text: 'text-violet-800', card: 'bg-violet-50 border-violet-200' },
 }
 const pill = { 'Live now': ['bg-rose-500 animate-pulse', 'Live'], Upcoming: ['bg-slate-400', 'Upcoming'], Finished: ['bg-emerald-600', 'Done'], Cancelled: ['bg-slate-400', 'Cancelled'] }
 

@@ -48,7 +48,7 @@ export default function FacultyDetail() {
       <section className="card mb-5 flex flex-col gap-5 p-5 sm:flex-row sm:items-center sm:p-6">
         <Avatar name={f.name} photo={f.photo} size="lg" />
         <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-2"><h1 className="text-2xl font-bold text-pine">{f.name}</h1><Badge>{f.status}</Badge></div>
+          <div className="flex flex-wrap items-center gap-2"><h1 className="text-[26px] font-bold tracking-tight text-pine sm:text-[30px]">{f.name}</h1><Badge>{f.status}</Badge></div>
           <p className="text-slate-500">{f.designation} · {M.departments[f.departmentId]?.name} · {f.employeeId}</p>
           <div className="mt-2 flex flex-wrap gap-3 text-sm text-slate-600"><span className="inline-flex items-center gap-1.5"><Mail size={14} />{f.email}</span><span className="inline-flex items-center gap-1.5"><Phone size={14} />{f.mobile}</span></div>
         </div>

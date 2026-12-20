@@ -38,7 +38,7 @@ export default function StudentProfilePage() {
     <div className="space-y-5">
       <section className="card flex flex-col gap-5 p-5 sm:flex-row sm:items-center sm:p-6">
         <Avatar name={s.name} photo={s.photo} size="lg" />
-        <div className="min-w-0 flex-1"><h1 className="text-2xl font-bold text-pine">{s.name}</h1><p className="text-slate-500">{s.studentId} · Roll {s.roll} · {M.batches[s.batchId]?.code} · {s.phase}</p></div>
+        <div className="min-w-0 flex-1"><h1 className="text-[26px] font-bold tracking-tight text-pine sm:text-[30px]">{s.name}</h1><p className="text-slate-500">{s.studentId} · Roll {s.roll} · {M.batches[s.batchId]?.code} · {s.phase}</p></div>
         <button className="btn-primary" onClick={() => setV({ ...s, photo: null })}><Pencil size={16} /> Edit contact details</button>
       </section>
       <Card title="Academic information" subtitle="Managed by the administration"><Info items={[['Student ID', s.studentId], ['Roll number', s.roll], ['Admission number', s.admissionNo], ['Course', s.programme], ['Department', M.departments[s.departmentId]?.name], ['Batch', M.batches[s.batchId]?.code], ['MBBS phase', s.phase], ['Mentor', M.faculty[s.mentorId]?.name], ['Admission date', fmtDate(s.admissionDate)]]} /></Card>

@@ -37,7 +37,7 @@ export default function StudentDashboard() {
 
   return (
     <div className="space-y-6">
-      <section className="relative overflow-hidden rounded-[28px] bg-[linear-gradient(120deg,#d7eee3_0%,#dcefea_40%,#e4eef6_75%,#ece6f6_100%)] p-6 sm:p-8">
+      <section className="hero-panel">
         <p className="text-[15px] text-slate-600">{fmtDate(t, { weekday: 'long', day: 'numeric', month: 'long' })}</p>
         <h1 className="mt-2 text-[28px] font-bold leading-tight tracking-tight text-pine sm:text-[36px]">{greeting()}, {s.name.split(' ')[0].charAt(0) + s.name.split(' ')[0].slice(1).toLowerCase()}!</h1>
         <p className="mt-1 text-slate-600">{todays.filter((o) => o.sessionStatus !== 'Cancelled').length ? `You have ${todays.filter((o) => o.sessionStatus !== 'Cancelled').length} class${todays.length > 1 ? 'es' : ''} today.` : 'No classes today.'}{pendingAsg.length ? ` ${pendingAsg.length} assignment${pendingAsg.length > 1 ? 's' : ''} pending.` : ''}</p>

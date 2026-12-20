@@ -59,10 +59,10 @@ export default function AdminDashboard() {
 
   return (
     <div className="space-y-6">
-      <section className="relative overflow-hidden rounded-[28px] bg-[linear-gradient(120deg,#d7eee3_0%,#dcefea_40%,#e4eef6_75%,#ece6f6_100%)] p-6 sm:p-8">
+      <section className="hero-panel">
         <p className="text-[15px] text-slate-600">{fmtDate(t, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })} · Academic year {db.settings.academicYear}</p>
         <h1 className="mt-2 text-[28px] font-bold leading-tight tracking-tight text-pine sm:text-[36px]">{greeting()}. {approvals.length + pendS.length ? `${approvals.length + pendS.length} items are waiting for decisions.` : 'Everything is up to date.'}</h1>
-        <div className="mt-6 flex flex-wrap gap-2">{actions.map(([l, I, k]) => <button key={k} onClick={() => (k === 'report' ? nav('/admin/reports') : setModal(k))} className="inline-flex items-center gap-2 rounded-xl bg-white/80 px-4 py-2.5 text-[15px] font-semibold text-pine ring-1 ring-white transition hover:bg-white hover:shadow"><I size={17} />{l}</button>)}</div>
+        <div className="mt-6 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">{actions.map(([l, I, k]) => <button key={k} onClick={() => (k === 'report' ? nav('/admin/reports') : setModal(k))} className="inline-flex items-center justify-center gap-2 rounded-xl bg-white/80 px-3 py-2.5 text-[14px] font-semibold text-pine ring-1 ring-white transition hover:bg-white hover:shadow sm:justify-start sm:px-4 sm:text-[15px]"><I size={16} className="shrink-0" /><span className="truncate">{l}</span></button>)}</div>
       </section>
 
       <section className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 2xl:grid-cols-6">

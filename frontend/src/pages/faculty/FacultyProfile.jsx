@@ -48,10 +48,10 @@ export default function FacultyProfile() {
     <div className="grid gap-6 lg:grid-cols-[340px_1fr]">
       <aside className="space-y-5 lg:sticky lg:top-24 lg:self-start">
         <div className="card overflow-hidden">
-          <div className="h-28 bg-[linear-gradient(120deg,#5eead4_0%,#818cf8_55%,#c4b5fd_100%)]" />
+          <div className="h-28 bg-gradient-to-br from-brand-200 via-brand-500 to-pine" />
           <div className="-mt-14 px-6 pb-6">
             <div className="relative inline-block"><Avatar name={f.name} photo={f.photo} size="xl" className="ring-4 ring-white" /><BadgeCheck className="absolute -bottom-1 -right-1 rounded-full bg-white text-emerald-600" size={28} /></div>
-            <h1 className="mt-4 text-2xl font-bold tracking-tight text-pine">{f.name}</h1><p className="text-slate-500">{f.designation}</p>
+            <h1 className="mt-4 text-[26px] font-bold tracking-tight text-pine sm:text-[30px]">{f.name}</h1><p className="text-slate-500">{f.designation}</p>
             <div className="mt-3 flex flex-wrap gap-2">{f.qualifications.map((q) => <span key={q} className="chip bg-pine-50 text-pine">{q}</span>)}</div>
             <div className="mt-5 space-y-2.5">
               <div className="flex items-center gap-3 rounded-2xl bg-slate-50 p-3"><Building2 size={18} className="text-slate-400" /><div><p className="text-xs text-slate-500">Organisation</p><p className="font-semibold text-pine">{M.departments[f.departmentId]?.name}</p></div></div>

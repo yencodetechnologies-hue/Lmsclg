@@ -31,7 +31,7 @@ export default function UserMenu() {
   }
   return (
     <>
-      <Dropdown label="Account menu" trigger={<span className="ml-1 cursor-pointer rounded-2xl ring-emerald-200 transition hover:ring-4"><Avatar name={session.name} photo={profile?.photo} size="md" className="bg-gradient-to-br from-emerald-300 to-teal-600" /></span>}
+      <Dropdown label="Account menu" trigger={<span className="ml-0.5 cursor-pointer rounded-xl ring-brand-200 transition hover:ring-4"><Avatar name={session.name} photo={profile?.photo} size="sm" className="bg-gradient-to-br from-brand-500 to-pine" /></span>}
         items={[
           portal !== 'admin' && { label: 'My profile', icon: UserRound, onClick: () => nav(portal === 'student' ? '/student/profile' : '/profile') },
           { label: 'Change password', icon: KeyRound, onClick: () => setPw({ current: '', next: '' }) },

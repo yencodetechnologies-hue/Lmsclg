@@ -29,9 +29,9 @@ export default function ScheduleBoard({ faculty }) {
   const shift = (n) => { setAnchor(addDays(anchor, n * 14)); select(addDays(selected, n * 14)) }
 
   return (
-    <section id="schedule" className="scroll-mt-24 rounded-[28px] border border-slate-200/80 bg-white p-5 sm:p-6">
+    <section id="schedule" className="panel scroll-mt-24">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
-        <div><h2 className="text-[24px] font-bold leading-tight text-pine sm:text-[26px]">{fmtDate(selected, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</h2><p className="text-[16px] text-slate-600">{list.length} session{list.length === 1 ? '' : 's'}</p></div>
+        <div><h2 className="section-title leading-tight sm:text-[22px]">{fmtDate(selected, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</h2><p className="text-[15px] text-slate-600">{list.length} session{list.length === 1 ? '' : 's'}</p></div>
         <div className="flex flex-wrap items-center gap-2 sm:gap-3">
           <div className="flex rounded-xl bg-slate-100 p-1">{[['all', 'All Classes'], ['mine', 'My Classes']].map(([k, l]) => <button key={k} onClick={() => { setScope(k); setFilter('All') }} className={`rounded-lg px-4 py-2 text-[15px] font-semibold transition ${scope === k ? 'bg-white text-pine shadow-sm' : 'text-slate-500 hover:text-pine'}`}>{l}</button>)}</div>
           <button onClick={() => jump(t)} className="rounded-xl border border-slate-200 px-4 py-2 text-[15px] font-semibold text-pine hover:bg-slate-50">Today</button>
@@ -46,7 +46,7 @@ export default function ScheduleBoard({ faculty }) {
       <div className="-mx-1 mt-5 grid auto-cols-[64px] grid-flow-col gap-3 overflow-x-auto px-1 pb-4 lg:auto-cols-fr">
         {days.map((d) => { const sun = d.getDay() === 0, sel = sameDay(d, selected), n = Math.min(3, occurrencesForDay(db, d, f).length); return (
           <button key={d.toDateString()} onClick={() => select(d)} aria-pressed={sel} aria-label={fmtDate(d, { weekday: 'long', day: 'numeric', month: 'long' })}
-            className={`relative flex flex-col items-center rounded-2xl py-3 transition ${sel ? 'bg-pine text-white shadow-md' : sun ? 'bg-[#fde3e6] text-rose-600 hover:bg-rose-100' : 'bg-slate-50 text-pine hover:bg-slate-100'} ${sameDay(d, t) && !sel ? 'ring-2 ring-emerald-300' : ''}`}>
+            className={`relative flex flex-col items-center rounded-2xl py-3 transition ${sel ? 'bg-pine text-white shadow-md' : sun ? 'bg-p-pink text-rose-600 hover:bg-rose-100' : 'bg-slate-50 text-pine hover:bg-slate-100'} ${sameDay(d, t) && !sel ? 'ring-2 ring-emerald-300' : ''}`}>
             <span className={`text-[13px] font-medium ${sel ? 'text-white' : sun ? 'text-rose-600' : 'text-slate-600'}`}>{fmtDate(d, { weekday: 'short' }).toUpperCase()}</span>
             <span className="text-[22px] font-semibold leading-tight">{d.getDate()}</span>
             <span className="mt-0.5 flex h-2 gap-1">{Array.from({ length: n }, (_, i) => <span key={i} className={`h-1.5 w-1.5 rounded-full ${sel ? 'bg-white' : 'bg-pine'}`} />)}</span>

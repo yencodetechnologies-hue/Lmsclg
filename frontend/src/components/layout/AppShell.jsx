@@ -84,7 +84,7 @@ export default function AppShell({ portal }) {
   useEffect(() => { window.scrollTo({ top: 0 }); document.title = `${title} · KIMS Methodder`; setDrawer(false) }, [pathname, title])
 
   const cap = (w = '') => w.charAt(0) + w.slice(1).toLowerCase()
-  const welcome = portal === 'student' ? `Welcome, ${cap(profile?.name?.split(' ')[0])}` : portal === 'faculty' ? `Welcome ${profile?.title ?? ''} ${profile?.firstName ?? ''} !` : `${db.settings.institution}`
+  const welcome = portal === 'student' ? `Welcome, ${cap(profile?.name?.split(' ')[0])}` : portal === 'faculty' ? `Welcome ${[profile?.title, profile?.firstName].filter(Boolean).join(' ')}!` : `${db.settings.institution}`
 
   return (
     <div className="min-h-screen bg-slate-50">
@@ -97,24 +97,26 @@ export default function AppShell({ portal }) {
       <div className={portal === 'admin' ? 'lg:pl-64' : ''}>
         <header className="no-print sticky top-0 z-40 bg-slate-50/85 backdrop-blur-xl">
           <div className={`mx-auto flex h-[72px] items-center gap-2 px-4 sm:px-6 ${portal === 'admin' ? '' : 'max-w-[1760px]'}`}>
-            {portal === 'admin' && <button className="grid h-10 w-10 place-items-center rounded-xl text-pine hover:bg-slate-200/60 lg:hidden" aria-label="Open menu" onClick={() => setDrawer(true)}><Menu size={21} /></button>}
+            {portal === 'admin' && <button className="grid h-10 w-10 shrink-0 place-items-center rounded-xl text-pine hover:bg-slate-200/60 lg:hidden" aria-label="Open menu" onClick={() => setDrawer(true)}><Menu size={20} /></button>}
             {isHome ? (
-              <p className="truncate text-[17px] font-semibold text-pine">{welcome}</p>
+              <p className="min-w-0 flex-1 truncate text-[17px] font-semibold text-pine" title={welcome}>
+                {portal === 'admin' ? <><span className="sm:hidden">Dashboard</span><span className="hidden sm:inline">{welcome}</span></> : welcome}
+              </p>
             ) : (
               <>
                 <button onClick={() => navigate(-1)} aria-label="Go back" className="grid h-10 w-10 shrink-0 place-items-center rounded-xl text-slate-600 transition hover:bg-slate-200/60"><ArrowLeft size={20} /></button>
-                <span className="truncate text-[17px] font-bold text-pine">{title}</span>
+                <span className="min-w-0 flex-1 truncate text-[17px] font-bold text-pine">{title}</span>
               </>
             )}
-            {portal === 'faculty' && <div className="ml-auto"><PillTabs tabs={FACULTY_TABS} /></div>}
-            {portal === 'student' && <div className="ml-auto"><PillTabs tabs={STUDENT_TABS} /></div>}
-            <div className={`flex items-center gap-1 ${portal === 'admin' ? 'ml-auto' : 'ml-auto md:ml-3'}`}>
+            {portal === 'faculty' && <div className="ml-auto hidden md:block"><PillTabs tabs={FACULTY_TABS} /></div>}
+            {portal === 'student' && <div className="ml-auto hidden md:block"><PillTabs tabs={STUDENT_TABS} /></div>}
+            <div className={`flex shrink-0 items-center gap-1 ${portal === 'admin' ? 'ml-auto' : 'ml-auto md:ml-3'}`}>
               {db.settings.demoMode && <span className="mr-1 hidden rounded-full bg-amber-100 px-2.5 py-1 text-[11px] font-bold text-amber-800 xl:inline">DEMO · {session.role}</span>}
-              <NavLink to={`${base}/apps`} className={({ isActive }) => `mr-1.5 hidden items-center gap-2.5 rounded-2xl border-2 bg-white py-1.5 pl-1.5 pr-4 text-[15px] font-semibold text-pine shadow-[0_6px_18px_-8px_rgba(16,185,129,.6)] transition hover:-translate-y-0.5 sm:inline-flex ${isActive ? 'border-emerald-500' : 'border-emerald-300'}`}>
-                <span className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br from-emerald-400 to-teal-600 text-white"><LayoutGrid size={17} /></span> All apps
+              <NavLink to={`${base}/apps`} className={({ isActive }) => `mr-1.5 hidden items-center gap-2.5 rounded-2xl border-2 bg-white py-1.5 pl-1.5 pr-4 text-[15px] font-semibold text-pine shadow-[0_6px_18px_-8px_rgba(11,58,51,.25)] transition hover:-translate-y-0.5 sm:inline-flex ${isActive ? 'border-brand-500' : 'border-brand-200'}`}>
+                <span className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br from-brand-500 to-pine text-white"><LayoutGrid size={16} /></span> All apps
               </NavLink>
               <Link to={`${base}/messages`} aria-label={`Messages${unreadMsgs ? `, ${unreadMsgs} unread` : ''}`} className="relative grid h-11 w-11 place-items-center rounded-xl text-pine transition hover:bg-slate-200/60">
-                <MessageSquareText size={21} />
+                <MessageSquareText size={20} />
                 {unreadMsgs > 0 && <span className="absolute right-1.5 top-1.5 grid h-4 min-w-4 place-items-center rounded-full bg-pine px-1 text-[10px] font-bold text-white">{unreadMsgs}</span>}
               </Link>
               <NotificationsMenu />

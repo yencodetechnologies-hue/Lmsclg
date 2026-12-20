@@ -33,7 +33,7 @@ export default function Roles() {
             <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500"><tr><th className="px-4 py-3 text-left">Module</th>{ACTIONS.map((a) => <th key={a} className="px-3 py-3 text-center">{a}</th>)}</tr></thead>
             <tbody className="divide-y divide-slate-100">{MODULES.map((m) => (
               <tr key={m}><td className="px-4 py-2.5 font-semibold capitalize text-pine">{m}</td>{ACTIONS.map((a) => { const on = perms[m]?.includes(a); return (
-                <td key={a} className="px-3 py-2 text-center"><input type="checkbox" aria-label={`${role} ${m} ${a}`} checked={!!on} disabled={locked} onChange={async (e) => { await userService.setPermission(role, m, a, e.target.checked); toast.success(`${e.target.checked ? 'Granted' : 'Revoked'} ${m}.${a}`) }} className="h-4 w-4 accent-[#0b3a33]" /></td>
+                <td key={a} className="px-3 py-2 text-center"><input type="checkbox" aria-label={`${role} ${m} ${a}`} checked={!!on} disabled={locked} onChange={async (e) => { await userService.setPermission(role, m, a, e.target.checked); toast.success(`${e.target.checked ? 'Granted' : 'Revoked'} ${m}.${a}`) }} className="h-4 w-4 accent-pine" /></td>
               ) })}</tr>
             ))}</tbody>
           </table>
