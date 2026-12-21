@@ -2,16 +2,17 @@
 
 @theme {
   --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
-  --color-pine: #0b3a33;
-  --color-pine-700: #124b42;
-  --color-pine-50: #eef6f2;
-  --color-ink: #0b1f2a;
-  --color-brand-50: #effcf9;
-  --color-brand-100: #c9f5ec;
-  --color-brand-200: #94eadb;
-  --color-brand-500: #0ea393;
-  --color-brand-700: #0f766e;
-  --color-brand-800: #115e58;
+  /* Yencode brand — cyan / deep navy (from brand artwork) */
+  --color-pine: #003a6f;
+  --color-pine-700: #0a4d8c;
+  --color-pine-50: #e6f6fc;
+  --color-ink: #0a1a2e;
+  --color-brand-50: #e8fbff;
+  --color-brand-100: #c5f6fd;
+  --color-brand-200: #7ee9f7;
+  --color-brand-500: #00c8e8;
+  --color-brand-700: #0284c7;
+  --color-brand-800: #0a5f8a;
   --color-p-blue: #e6eefc;
   --color-p-green: #e3f5ea;
   --color-p-yellow: #fbf3d6;
@@ -37,7 +38,7 @@
 
 @utility card { @apply rounded-[1.5rem] border border-slate-200/80 bg-white; }
 @utility panel { @apply rounded-[1.5rem] border border-slate-200/80 bg-white p-5 sm:p-6; }
-@utility hero-panel { @apply relative overflow-hidden rounded-[1.5rem] p-6 sm:p-8; background-image: linear-gradient(120deg, #d7eee3 0%, #dcefea 40%, #e4eef6 75%, #ece6f6 100%); }
+@utility hero-panel { @apply relative overflow-hidden rounded-[1.5rem] p-6 sm:p-8; background-image: linear-gradient(120deg, #b8f0fc 0%, #9ee4fb 35%, #c8e4fc 70%, #e0e8f8 100%); }
 @utility section-title { @apply text-[20px] font-bold tracking-tight text-pine; }
 @utility progress-track { @apply flex h-2 overflow-hidden rounded-full bg-slate-200; }
 @utility btn { @apply inline-flex shrink-0 items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50; }

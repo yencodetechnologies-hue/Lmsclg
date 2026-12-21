@@ -38,7 +38,7 @@ export default function StudentLearning() {
       <Tabs tabs={['All', 'In Progress', 'Not Started', 'Completed'].map((t) => ({ key: t, label: t, count: t === 'All' ? courses.length : courses.filter((c) => c.p.status === t).length }))} value={tab} onChange={setTab} className="mb-5 w-fit" />
       {!list.length ? <EmptyState title="No courses here" /> : (
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">{list.map((c) => (
-          <Link key={c.id} to={`/student/learning/${c.id}`} className="card group flex flex-col p-5 transition hover:-translate-y-0.5 hover:border-emerald-200">
+          <Link key={c.id} to={`/student/learning/${c.id}`} className="card group flex flex-col p-5 transition hover:-translate-y-0.5 hover:border-brand-200">
             <div className="flex items-start justify-between gap-3"><span className="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-amber-400 to-orange-600 text-white"><Stethoscope size={22} /></span><Ring value={c.p.pct} size={56} /></div>
             <h3 className="mt-3 text-lg font-bold leading-snug text-pine group-hover:underline">{c.name}</h3>
             <p className="mt-1 text-sm text-slate-500">{M.faculty[c.facultyId]?.name} · {db.chapters.filter((x) => x.courseId === c.id).length} chapters</p>
@@ -46,7 +46,7 @@ export default function StudentLearning() {
           </Link>
         ))}</div>
       )}
-      {certs.length > 0 && <section className="mt-8"><h2 className="mb-3 text-lg font-bold text-pine">Certificates</h2><div className="grid gap-3 sm:grid-cols-2">{certs.map((c) => <button key={c.id} onClick={() => toast.success(`Certificate of completion — ${c.name}`)} className="card flex items-center gap-3 p-4 text-left hover:border-emerald-200"><Award className="text-amber-500" /><span className="font-semibold text-pine">{c.name}</span></button>)}</div></section>}
+      {certs.length > 0 && <section className="mt-8"><h2 className="mb-3 text-lg font-bold text-pine">Certificates</h2><div className="grid gap-3 sm:grid-cols-2">{certs.map((c) => <button key={c.id} onClick={() => toast.success(`Certificate of completion — ${c.name}`)} className="card flex items-center gap-3 p-4 text-left hover:border-brand-200"><Award className="text-amber-500" /><span className="font-semibold text-pine">{c.name}</span></button>)}</div></section>}
     </>
   )
 }

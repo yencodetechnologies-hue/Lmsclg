@@ -24,7 +24,7 @@ export default function AppsPage() {
           <h2 className="mb-3 text-sm font-bold uppercase tracking-wide text-slate-500">{g}</h2>
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
             {list.filter((a) => a.group === g).map((a) => { const I = a.icon; return (
-              <Link key={a.name} to={a.paths[portal]} className="card group p-5 transition hover:-translate-y-1 hover:border-emerald-200">
+              <Link key={a.name} to={a.paths[portal]} className="card group p-5 transition hover:-translate-y-1 hover:border-brand-200">
                 <span className={`grid h-12 w-12 place-items-center rounded-2xl transition group-hover:scale-110 ${tint[g]}`}><I size={22} /></span>
                 <p className="mt-4 font-bold text-pine">{a.name}</p><p className="text-sm text-slate-500">{a.desc}</p>
               </Link>

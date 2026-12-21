@@ -50,7 +50,7 @@ export default function StudentAssignments() {
       <PageHeader title="Assignments" subtitle="Read the instructions, upload your work and see feedback." />
       <Tabs tabs={tabs.map((t) => ({ key: t, label: t, count: t === 'All' ? list.length : list.filter((x) => x.st === t).length }))} value={tab} onChange={setTab} className="mb-5" />
       {!shown.length ? <EmptyState title="No assignments here" /> : <div className="grid gap-4 md:grid-cols-2">{shown.map(({ a, sub, st }) => (
-        <button key={a.id} onClick={() => setOpen(a.id)} className="card flex flex-col p-5 text-left transition hover:-translate-y-0.5 hover:border-emerald-200">
+        <button key={a.id} onClick={() => setOpen(a.id)} className="card flex flex-col p-5 text-left transition hover:-translate-y-0.5 hover:border-brand-200">
           <div className="flex items-start justify-between gap-3"><p className="text-lg font-bold text-pine">{a.title}</p><Badge>{st}</Badge></div>
           <p className="mt-1 text-sm text-slate-500">{M.courses[a.courseId]?.name} · {M.faculty[a.facultyId]?.name}</p>
           <p className="mt-2 line-clamp-2 text-sm text-slate-600">{a.instructions}</p>

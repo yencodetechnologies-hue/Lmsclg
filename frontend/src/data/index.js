@@ -75,7 +75,7 @@ export function buildSeed() {
 
   return {
     version: 3, seededAt: new Date().toISOString(),
-    settings: { institution: 'KIMS Medical College', academicYear: '2026-27', attendanceThreshold: 75, phases: PHASES, leaveTypes: ['Medical', 'Casual', 'Personal', 'Duty', 'Family'], demoMode: true },
+    settings: { institution: 'Yencode Medical College', academicYear: '2026-27', attendanceThreshold: 75, phases: PHASES, leaveTypes: ['Medical', 'Casual', 'Personal', 'Duty', 'Family'], demoMode: true },
     departments, batches, subjects, faculty, students, timetable, overrides: {},
     courses, chapters, topics, materials, progress,
     attendance, leaves, exams, results, assignments, submissions,

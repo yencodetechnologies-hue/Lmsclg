@@ -1,7 +1,7 @@
 {
-  "name": "kims-methodder-api",
+  "name": "yencode-lms-api",
   "version": "1.0.0",
-  "description": "KIMS Methodder — Express + MongoDB API",
+  "description": "Yencode LMS — Express + MongoDB API",
   "type": "module",
   "main": "src/server.js",
   "scripts": {

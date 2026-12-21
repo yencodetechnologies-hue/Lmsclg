@@ -40,29 +40,29 @@ export default function Login() {
   return (
     <div className="grid min-h-screen lg:grid-cols-[1.05fr_1fr]">
       <section className="relative hidden overflow-hidden bg-pine p-12 text-white lg:flex lg:flex-col lg:justify-between">
-        <div className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-emerald-400/30 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-32 left-10 h-96 w-96 rounded-full bg-sky-400/20 blur-3xl" />
+        <div className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-cyan-300/35 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-32 left-10 h-96 w-96 rounded-full bg-sky-400/25 blur-3xl" />
         <div className="relative flex items-center gap-3">
           <span className="grid h-11 w-11 place-items-center rounded-2xl bg-white text-pine"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z" /></svg></span>
-          <span><span className="block text-xl font-bold">KIMS · Methodder</span><span className="text-sm text-emerald-100/80">{db.settings.institution}</span></span>
+          <span><span className="block text-xl font-bold">Yencode LMS</span><span className="text-sm text-sky-100/80">{db.settings.institution}</span></span>
         </div>
         <div className="relative max-w-lg">
           <h1 className="text-[44px] font-bold leading-[1.08] tracking-tight">One place for classes, clinical postings and progress.</h1>
-          <p className="mt-4 text-lg text-emerald-50/80">Administrators, faculty and MBBS students work from the same timetable, attendance and results — each with their own portal.</p>
+          <p className="mt-4 text-lg text-sky-50/80">Administrators, faculty and MBBS students work from the same timetable, attendance and results — each with their own portal.</p>
           <div className="mt-8 grid grid-cols-3 gap-3">
             {[[db.publicCounts?.students ?? db.students.length, 'Students'], [db.publicCounts?.faculty ?? db.faculty.length, 'Faculty'], [db.publicCounts?.departments ?? db.departments.filter((d) => d.status === 'Active').length, 'Departments']].filter(([n]) => n > 0).map(([n, l]) => (
-              <div key={l} className="rounded-2xl bg-white/10 p-4 ring-1 ring-white/15"><p className="text-3xl font-bold">{n}</p><p className="text-sm text-emerald-50/80">{l}</p></div>
+              <div key={l} className="rounded-2xl bg-white/10 p-4 ring-1 ring-white/15"><p className="text-3xl font-bold">{n}</p><p className="text-sm text-sky-50/80">{l}</p></div>
             ))}
           </div>
         </div>
-        <p className="relative text-sm text-emerald-50/60">{USE_API ? 'Connected to the KIMS server.' : 'Demo build — data is stored only in this browser.'}</p>
+        <p className="relative text-sm text-sky-50/60">{USE_API ? 'Connected to the Yencode server.' : 'Demo build — data is stored only in this browser.'}</p>
       </section>
 
       <section className="flex items-center justify-center p-5 sm:p-10">
         <div className="w-full max-w-md">
           <div className="mb-8 flex items-center gap-3 lg:hidden">
             <span className="grid h-10 w-10 place-items-center rounded-xl bg-pine text-white"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z" /></svg></span>
-            <span className="text-lg font-bold text-pine">KIMS · Methodder</span>
+            <span className="text-lg font-bold text-pine">Yencode LMS</span>
           </div>
           <h2 className="text-[30px] font-bold tracking-tight text-pine">Sign in</h2>
           <p className="mt-1 text-slate-500">Use your email, employee ID or student ID.</p>

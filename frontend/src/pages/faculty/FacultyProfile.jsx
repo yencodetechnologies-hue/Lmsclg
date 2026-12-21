@@ -60,7 +60,7 @@ export default function FacultyProfile() {
             <button onClick={open} className="btn-primary mt-5 w-full"><Pencil size={16} /> Edit profile</button>
           </div>
         </div>
-        <div className="card p-5"><div className="flex items-center justify-between"><p className="font-bold text-pine">Profile completion</p><span className="text-sm font-bold text-pine">{completion}%</span></div><div className="mt-3 h-2.5 overflow-hidden rounded-full bg-slate-100"><div className="h-full rounded-full bg-gradient-to-r from-emerald-400 to-teal-700" style={{ width: `${completion}%` }} /></div></div>
+        <div className="card p-5"><div className="flex items-center justify-between"><p className="font-bold text-pine">Profile completion</p><span className="text-sm font-bold text-pine">{completion}%</span></div><div className="mt-3 h-2.5 overflow-hidden rounded-full bg-slate-100"><div className="h-full rounded-full bg-gradient-to-r from-cyan-400 to-sky-700" style={{ width: `${completion}%` }} /></div></div>
         {f.pendingChanges && <div className="rounded-2xl bg-amber-50 p-4 text-sm text-amber-900"><b>Waiting for admin approval:</b> {Object.keys(f.pendingChanges).filter((k) => k !== 'requestedAt').join(', ')}</div>}
       </aside>
       <div className="space-y-6">

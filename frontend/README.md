@@ -1,4 +1,4 @@
-# KIMS · Methodder — Frontend
+# Yencode LMS — Frontend
 
 > Part of **Lmsclg**. See the root README for the full-stack setup. With `VITE_API_BASE_URL` set (default `http://localhost:5000`) this app uses the Express + MongoDB backend; with it empty it runs the stand-alone browser demo described below.
 

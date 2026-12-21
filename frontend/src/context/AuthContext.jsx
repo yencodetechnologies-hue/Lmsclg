@@ -7,7 +7,7 @@ import { useStore } from '../hooks/useStore.js'
 export const AuthContext = createContext(null)
 
 function FullPageLoader({ text = 'Loading your workspace…' }) {
-  return <div className="grid min-h-screen place-items-center bg-slate-50"><div className="text-center"><span className="mx-auto block h-10 w-10 animate-spin rounded-full border-4 border-emerald-200 border-t-[#0b3a33]" /><p className="mt-4 text-sm font-semibold text-slate-500">{text}</p></div></div>
+  return <div className="grid min-h-screen place-items-center bg-slate-50"><div className="text-center"><span className="mx-auto block h-10 w-10 animate-spin rounded-full border-4 border-brand-200 border-t-[#003a6f]" /><p className="mt-4 text-sm font-semibold text-slate-500">{text}</p></div></div>
 }
 
 export function AuthProvider({ children }) {

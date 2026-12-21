@@ -1,4 +1,4 @@
-# Lmsclg — KIMS · Methodder (Medical College Management System)
+# Lmsclg — Yencode LMS (Yencode Medical College)
 
 ```
 Lmsclg/

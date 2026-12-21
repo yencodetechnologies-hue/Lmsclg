@@ -9,8 +9,8 @@ import CoursesPage from '../shared/CoursesPage.jsx'
 
 // Faculty "Learnings": teaching courses they manage + their own CME / training courses
 const CME = [
-  { id: 'c1', title: 'Pediatric Advanced Life Support (PALS)', provider: 'KIMS Academy', hours: 8, level: 'Advanced' },
-  { id: 'c2', title: 'Neonatal Resuscitation Program', provider: 'KIMS Academy', hours: 6, level: 'Intermediate' },
+  { id: 'c1', title: 'Pediatric Advanced Life Support (PALS)', provider: 'Yencode Academy', hours: 8, level: 'Advanced' },
+  { id: 'c2', title: 'Neonatal Resuscitation Program', provider: 'Yencode Academy', hours: 6, level: 'Intermediate' },
   { id: 'c3', title: 'Infection Control Essentials', provider: 'Quality Dept.', hours: 3, level: 'Beginner' },
   { id: 'c4', title: 'Effective Communication with Parents', provider: 'Patient Experience', hours: 2, level: 'Beginner' },
   { id: 'c5', title: 'Competency-Based Medical Education (CBME) for faculty', provider: 'Medical Education Unit', hours: 4, level: 'Intermediate' },

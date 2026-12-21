@@ -27,7 +27,7 @@ export const studentService = {
     insert('students', student)
     insert('users', { id: `U-${student.id}`, email: student.email, password: DEMO_PASSWORDS.student, role: 'Student', refType: 'student', refId: student.id, name: student.name, status: 'Active' })
     logActivity('Students', 'Created', `${student.name} (${student.studentId}) in ${batch.code}`)
-    notify({ title: 'Welcome to KIMS', text: `Your student account is ready. Student ID ${student.studentId}.`, link: '/student/profile', audience: { userIds: [`U-${student.id}`] } })
+    notify({ title: 'Welcome to Yencode', text: `Your student account is ready. Student ID ${student.studentId}.`, link: '/student/profile', audience: { userIds: [`U-${student.id}`] } })
     return { student, password: DEMO_PASSWORDS.student }
   },
   async updateStudent(id, data) {

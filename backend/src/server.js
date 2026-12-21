@@ -7,7 +7,7 @@ await connectDb()
 
 // Bind the port before seeding so deploy health checks see a listener.
 // Seed can take a while (and Atlas TLS can flake); never block listen on it.
-createApp().listen(env.port, () => console.log(`KIMS Methodder API on http://localhost:${env.port}/api`))
+createApp().listen(env.port, () => console.log(`Yencode LMS API on http://localhost:${env.port}/api`))
 
 if (env.autoSeed) {
   try {

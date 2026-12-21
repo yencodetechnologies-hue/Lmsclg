@@ -13,7 +13,7 @@ function Logo({ to }) {
   return (
     <Link to={to} className="flex items-center gap-2.5">
       <span className="grid h-9 w-9 place-items-center rounded-xl bg-pine text-white"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z" /></svg></span>
-      <span className="leading-tight"><span className="block text-[16px] font-bold text-pine">KIMS</span><span className="block text-[11px] font-medium text-slate-500">Methodder</span></span>
+      <span className="leading-tight"><span className="block text-[16px] font-bold text-pine">Yencode</span><span className="block text-[11px] font-medium text-slate-500">LMS</span></span>
     </Link>
   )
 }
@@ -76,12 +76,12 @@ export default function AppShell({ portal }) {
   const [drawer, setDrawer] = useState(false)
   const parts = pathname.split('/').filter(Boolean)
   const section = portal === 'faculty' ? parts[0] : parts[1]
-  const title = TITLES[section] ?? 'KIMS'
+  const title = TITLES[section] ?? 'Yencode'
   const isHome = section === 'dashboard'
   const base = portal === 'faculty' ? '' : `/${portal}`
   const unreadMsgs = useMemo(() => db.conversations.filter((c) => c.participants.includes(session.userId) && c.messages.length && c.messages.at(-1).from !== session.userId && c.lastRead?.[session.userId] !== c.messages.at(-1).at).length, [db.conversations, session.userId])
 
-  useEffect(() => { window.scrollTo({ top: 0 }); document.title = `${title} · KIMS Methodder`; setDrawer(false) }, [pathname, title])
+  useEffect(() => { window.scrollTo({ top: 0 }); document.title = `${title} · Yencode LMS`; setDrawer(false) }, [pathname, title])
 
   const cap = (w = '') => w.charAt(0) + w.slice(1).toLowerCase()
   const welcome = portal === 'student' ? `Welcome, ${cap(profile?.name?.split(' ')[0])}` : portal === 'faculty' ? `Welcome ${[profile?.title, profile?.firstName].filter(Boolean).join(' ')}!` : `${db.settings.institution}`
@@ -112,7 +112,7 @@ export default function AppShell({ portal }) {
             {portal === 'student' && <div className="ml-auto hidden md:block"><PillTabs tabs={STUDENT_TABS} /></div>}
             <div className={`flex shrink-0 items-center gap-1 ${portal === 'admin' ? 'ml-auto' : 'ml-auto md:ml-3'}`}>
               {db.settings.demoMode && <span className="mr-1 hidden rounded-full bg-amber-100 px-2.5 py-1 text-[11px] font-bold text-amber-800 xl:inline">DEMO · {session.role}</span>}
-              <NavLink to={`${base}/apps`} className={({ isActive }) => `mr-1.5 hidden items-center gap-2.5 rounded-2xl border-2 bg-white py-1.5 pl-1.5 pr-4 text-[15px] font-semibold text-pine shadow-[0_6px_18px_-8px_rgba(11,58,51,.25)] transition hover:-translate-y-0.5 sm:inline-flex ${isActive ? 'border-brand-500' : 'border-brand-200'}`}>
+              <NavLink to={`${base}/apps`} className={({ isActive }) => `mr-1.5 hidden items-center gap-2.5 rounded-2xl border-2 bg-white py-1.5 pl-1.5 pr-4 text-[15px] font-semibold text-pine shadow-[0_6px_18px_-8px_rgba(0,58,111,.25)] transition hover:-translate-y-0.5 sm:inline-flex ${isActive ? 'border-brand-500' : 'border-brand-200'}`}>
                 <span className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br from-brand-500 to-pine text-white"><LayoutGrid size={16} /></span> All apps
               </NavLink>
               <Link to={`${base}/messages`} aria-label={`Messages${unreadMsgs ? `, ${unreadMsgs} unread` : ''}`} className="relative grid h-11 w-11 place-items-center rounded-xl text-pine transition hover:bg-slate-200/60">

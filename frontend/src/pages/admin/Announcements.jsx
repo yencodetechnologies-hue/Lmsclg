@@ -15,7 +15,7 @@ import { fmtDateTime } from '../../lib/utils.js'
 import { shrinkImage } from '../../lib/image.js'
 
 const CATS = ['Hospital', 'Clinical', 'Events', 'HR', 'Academic', 'Examination', 'General']
-const BANNERS = [['from-teal-400 to-emerald-500', 'Teal'], ['from-sky-400 to-indigo-500', 'Blue'], ['from-violet-400 to-fuchsia-500', 'Violet'], ['from-amber-400 to-orange-500', 'Amber'], ['from-rose-400 to-pink-500', 'Rose'], ['from-lime-400 to-green-500', 'Green']]
+const BANNERS = [['from-cyan-400 to-sky-500', 'Cyan'], ['from-sky-400 to-indigo-500', 'Blue'], ['from-violet-400 to-fuchsia-500', 'Violet'], ['from-amber-400 to-orange-500', 'Amber'], ['from-rose-400 to-pink-500', 'Rose'], ['from-lime-400 to-green-500', 'Green']]
 
 function AnnouncementForm({ item, onClose }) {
   const db = useStore()

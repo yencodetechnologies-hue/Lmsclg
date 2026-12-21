@@ -21,7 +21,7 @@ function QrDialog({ occ }) {
   const payload = useMemo(() => JSON.stringify({ s: occ.key, t: Math.random().toString(36).slice(2, 10), n: tick, exp: Date.now() + 30000 }), [occ.key, tick])
   return (
     <div className="text-center">
-      <div className="mx-auto inline-block rounded-2xl bg-white p-4 ring-1 ring-slate-200"><QRCodeSVG value={payload} size={240} fgColor="#0b3a33" level="M" /></div>
+      <div className="mx-auto inline-block rounded-2xl bg-white p-4 ring-1 ring-slate-200"><QRCodeSVG value={payload} size={240} fgColor="#003a6f" level="M" /></div>
       <p className="mt-4 font-semibold text-pine">Students scan this code to mark attendance</p>
       <p className="mt-1 inline-flex items-center gap-1.5 text-sm text-slate-500"><RefreshCw size={14} /> New code in {left}s</p>
       <p className="mx-auto mt-4 flex max-w-md items-start gap-2 rounded-xl bg-amber-50 p-3 text-left text-xs text-amber-800"><ShieldAlert size={16} className="shrink-0" />Demo mode: the code rotates every 30 seconds but is not verified. Production QR attendance needs a backend that checks the token, its expiry and the student's session.</p>

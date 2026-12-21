@@ -12,7 +12,7 @@ function path(pts, base) {
   return d
 }
 
-export default function TrendChart({ data, height = 280, format = hm, axisLabel = 'Time Spent', color = '#14a39a' }) {
+export default function TrendChart({ data, height = 280, format = hm, axisLabel = 'Time Spent', color = '#00c8e8' }) {
   const ref = useRef(null)
   const [w, setW] = useState(600)
   const [hover, setHover] = useState(null)
@@ -36,7 +36,7 @@ export default function TrendChart({ data, height = 280, format = hm, axisLabel 
         <path d={`${line} L${x(data.length - 1)},${y(0)} L${x(0)},${y(0)} Z`} fill="url(#trendfill)" />
         <path d={line} fill="none" stroke={color} strokeWidth="2.5" />
         {data.map((d, i) => i % every === 0 && <text key={i} x={x(i)} y={H - 8} textAnchor="middle" className="fill-slate-600 text-[12px]">{fmtDate(d.date, { day: '2-digit', month: 'short' })}</text>)}
-        {hover != null && <><line x1={x(hover)} x2={x(hover)} y1={padT} y2={y(0)} stroke="#0b3a33" strokeDasharray="3 3" opacity=".4" /><circle cx={x(hover)} cy={y(data[hover].minutes)} r="5" fill="#fff" stroke={color} strokeWidth="2.5" /></>}
+        {hover != null && <><line x1={x(hover)} x2={x(hover)} y1={padT} y2={y(0)} stroke="#003a6f" strokeDasharray="3 3" opacity=".4" /><circle cx={x(hover)} cy={y(data[hover].minutes)} r="5" fill="#fff" stroke={color} strokeWidth="2.5" /></>}
       </svg>
       {hover != null && <div className="pointer-events-none absolute rounded-lg bg-pine px-3 py-1.5 text-xs font-semibold text-white shadow" style={{ left: Math.min(x(hover) + 10, w - 130), top: Math.max(0, y(data[hover].minutes) - 40) }}>{fmtDate(data[hover].date, { day: '2-digit', month: 'short' })} · {format(data[hover].minutes)}</div>}
     </div>

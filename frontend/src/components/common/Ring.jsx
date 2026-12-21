@@ -1,4 +1,4 @@
-export default function Ring({ value = 0, size = 44, stroke = '#0e9f6e', label }) {
+export default function Ring({ value = 0, size = 44, stroke = '#00c8e8', label }) {
   const r = 17, c = 2 * Math.PI * r
   return (
     <span className="relative grid shrink-0 place-items-center" style={{ width: size, height: size }} role="img" aria-label={`${Math.round(value)}%`}>

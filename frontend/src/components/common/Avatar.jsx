@@ -1,6 +1,6 @@
 import { initials } from '../../lib/utils.js'
 
-const palette = ['from-emerald-300 to-teal-600', 'from-sky-300 to-indigo-500', 'from-amber-300 to-orange-500', 'from-rose-300 to-pink-500', 'from-violet-300 to-purple-500']
+const palette = ['from-cyan-300 to-sky-600', 'from-sky-300 to-indigo-500', 'from-amber-300 to-orange-500', 'from-rose-300 to-pink-500', 'from-violet-300 to-purple-500']
 const sizes = { xs: 'h-8 w-8 text-xs', sm: 'h-10 w-10 text-sm', md: 'h-11 w-11 text-[15px]', lg: 'h-16 w-16 text-xl', xl: 'h-28 w-28 text-4xl' }
 
 export default function Avatar({ name = '', photo, size = 'md', className = '' }) {

@@ -169,7 +169,7 @@ export function ChapterCard({ ch }) {
   return (
     <div className="rounded-3xl bg-slate-50 p-5">
       <div className="flex items-start gap-4"><Ring value={p(ch.completed)} /><p className="pt-2 text-[16px] font-semibold text-pine">{ch.title}</p></div>
-      <div className="progress-track mt-5"><div className="bg-emerald-500" style={{ width: `${p(ch.completed)}%` }} /><div className="bg-amber-400" style={{ width: `${p(ch.inProgress)}%` }} /></div>
+      <div className="progress-track mt-5"><div className="bg-brand-500" style={{ width: `${p(ch.completed)}%` }} /><div className="bg-amber-400" style={{ width: `${p(ch.inProgress)}%` }} /></div>
       <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
         {[['Completed', ch.completed], ['In Progress', ch.inProgress], ['Not Started', ch.notStarted]].map(([l, n]) => <div key={l}><p className="text-[14px] text-slate-500">{l}</p><p className="text-[15px] text-slate-700"><b className="text-pine">{n}</b> ({p(n)}%)</p></div>)}
         <div><p className="text-[14px] text-slate-500">Avg Time Spent</p><p className="text-[15px] font-bold text-pine">{hm(ch.avgMinutes)}</p></div>

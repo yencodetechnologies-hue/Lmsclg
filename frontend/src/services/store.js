@@ -14,7 +14,7 @@ const SYNC_OBJECTS = [...OBJECTS, 'settings']
 export function emptyState(settings = {}) {
   return {
     version: 3, hydrated: false,
-    settings: { institution: 'KIMS Medical College', academicYear: '', attendanceThreshold: 75, phases: PHASES, leaveTypes: ['Medical', 'Casual', 'Personal', 'Duty', 'Family'], demoMode: false, ...settings },
+    settings: { institution: 'Yencode Medical College', academicYear: '', attendanceThreshold: 75, phases: PHASES, leaveTypes: ['Medical', 'Casual', 'Personal', 'Duty', 'Family'], demoMode: false, ...settings },
     ...Object.fromEntries(ARRAYS.map((k) => [k, []])), ...Object.fromEntries(OBJECTS.map((k) => [k, {}])),
   }
 }

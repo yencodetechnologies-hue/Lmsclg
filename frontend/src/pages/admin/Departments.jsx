@@ -77,7 +77,7 @@ export default function Departments() {
       {groups.map((g) => { const items = list.filter((d) => d.group === g); if (!items.length) return null; return (
         <section key={g} className="mb-7"><h2 className="mb-3 text-sm font-bold uppercase tracking-wide text-slate-500">{g}</h2>
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">{items.map((d) => (
-            <button key={d.id} onClick={() => setOpen(d.id)} className="card p-5 text-left transition hover:-translate-y-0.5 hover:border-emerald-200">
+            <button key={d.id} onClick={() => setOpen(d.id)} className="card p-5 text-left transition hover:-translate-y-0.5 hover:border-brand-200">
               <div className="flex items-start justify-between"><span className="grid h-11 w-11 place-items-center rounded-2xl bg-pine-50 text-pine"><Building2 size={20} /></span><Badge>{d.status}</Badge></div>
               <p className="mt-3 font-bold text-pine">{d.name}</p><p className="text-sm text-slate-500">{d.code} · HOD {M.faculty[d.hodId]?.name ?? '—'}</p>
               <p className="mt-2 text-sm text-slate-600">{db.faculty.filter((f) => f.departmentId === d.id).length} faculty · {db.subjects.filter((s) => s.departmentId === d.id).length} subjects</p>

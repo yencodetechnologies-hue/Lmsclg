@@ -10,7 +10,7 @@ export const announcementService = {
   async create(d) {
     const session = currentSession()
     const scheduled = d.publishAt && new Date(d.publishAt) > new Date()
-    const item = { id: uid('AN'), departmentIds: [], batchIds: [], banner: 'from-teal-400 to-emerald-500', createdBy: session?.userId, createdAt: new Date().toISOString(), ...d, publishAt: d.publishAt || new Date().toISOString(), status: d.status ?? (scheduled ? 'Scheduled' : 'Published') }
+    const item = { id: uid('AN'), departmentIds: [], batchIds: [], banner: 'from-cyan-400 to-sky-500', createdBy: session?.userId, createdAt: new Date().toISOString(), ...d, publishAt: d.publishAt || new Date().toISOString(), status: d.status ?? (scheduled ? 'Scheduled' : 'Published') }
     insert('announcements', item)
     logActivity('Announcements', item.status === 'Published' ? 'Published' : item.status, item.title)
     if (item.status === 'Published') notify({ title: `${item.category}: ${item.title}`, text: item.body.slice(0, 120), link: '/news/' + item.id, audience: audienceOf(item) })
