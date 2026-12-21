@@ -6,7 +6,7 @@ import { apiRequest, USE_API } from '../config/api.js'
 import { store, patch } from './store.js'
 import { logActivity } from './activityService.js'
 
-const SESSION_KEY = 'kims.session'
+const SESSION_KEY = 'yencode.session'
 
 function findUser(identifier) {
   const s = store.getState()

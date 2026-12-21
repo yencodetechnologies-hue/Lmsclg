@@ -36,11 +36,11 @@ Node 20+ recommended.
 
 | Role | Email | Password |
 |---|---|---|
-| Super Admin | `admin@kims.edu` | `Admin@123` |
-| Faculty (Dr. Arjun Mehta, Pediatrics) | `faculty@kims.edu` | `Faculty@123` |
-| Student (Kavya S, 2024-3-CP(E)) | `student@kims.edu` | `Student@123` |
-| Principal | `principal@kims.edu` | `Principal@123` |
-| HOD Pediatrics | `hod@kims.edu` | `Hod@123` |
+| Super Admin | `admin@yencode.edu` | `Admin@123` |
+| Faculty (Dr. Arjun Mehta, Pediatrics) | `faculty@yencode.edu` | `Faculty@123` |
+| Student (Kavya S, 2024-3-CP(E)) | `student@yencode.edu` | `Student@123` |
+| Principal | `principal@yencode.edu` | `Principal@123` |
+| HOD Pediatrics | `hod@yencode.edu` | `Hod@123` |
 
 * Every other faculty member signs in with their email and `Faculty@123`; every student with their email, student ID or roll number and `Student@123`.
 * Accounts created from the Admin portal get `Student@123` / `Faculty@123` (shown in the confirmation message); staff users get `Welcome@123` unless you set one.
@@ -71,7 +71,7 @@ Generated deterministically on first load (`src/data/index.js`):
 
 ### Persistence and reset
 
-* Everything is saved to `localStorage` key `kims.db.v3` (about 1 MB) and the session to `kims.session`.
+* Everything is saved to `localStorage` key `yencode.db.v4` (about 1 MB) and the session to `yencode.session`.
 * **Reset:** Admin → Settings → *Reset demo data*, or run `localStorage.clear()` in the browser console.
 * Data is per browser — it is **not** shared between devices or users.
 
@@ -140,8 +140,8 @@ To move to a real API (recommended: Node.js + Express + MongoDB, JWT auth):
 
 ```nginx
 server {
-  server_name erp.kims.edu;
-  root /var/www/kims-methodder/dist;
+  server_name erp.yencode.edu;
+  root /var/www/yencode-lms/dist;
   location / { try_files $uri /index.html; }
 }
 ```

@@ -11,7 +11,7 @@ export const feeService = {
   async recordPayment({ studentId, structureId, amount, method, date, note }) {
     const s = store.getState()
     const n = Math.max(5000, ...s.payments.map((p) => +p.receiptNo.split('/').pop())) + 1
-    const item = { id: uid('PAY'), receiptNo: `KIMS/R/${n}`, studentId, structureId, amount: +amount, method, date, note: note ?? '' }
+    const item = { id: uid('PAY'), receiptNo: `YENC/R/${n}`, studentId, structureId, amount: +amount, method, date, note: note ?? '' }
     insert('payments', item)
     logActivity('Fees', 'Payment recorded', `${item.receiptNo} · ${inr(amount)}`)
     notify({ title: 'Fee payment received', text: `${inr(amount)} received. Receipt ${item.receiptNo}.`, link: '/student/profile', audience: { userIds: [`U-${studentId}`] } })

@@ -22,7 +22,7 @@ function ImportModal({ onClose }) {
   const toast = useToast()
   const [rows, setRows] = useState(null)
   const [result, setResult] = useState(null)
-  const sample = 'name,email,mobile,gender,dob,batch,department,guardianName,guardianPhone,bloodGroup\nPriya K,priya.k@students.kims.edu,9876500011,Female,2007-04-12,2025-1-CP(A),Anatomy,Kumar R,9876500012,B+'
+  const sample = 'name,email,mobile,gender,dob,batch,department,guardianName,guardianPhone,bloodGroup\nPriya K,priya.k@students.yencode.edu,9876500011,Female,2007-04-12,2025-1-CP(A),Anatomy,Kumar R,9876500012,B+'
   const read = async (f) => setRows(parseCsv(await f.text()))
   const run = async () => { const r = await studentService.importStudents(rows); setResult(r); if (r.created) toast.success(`${r.created} students imported`) }
   return (

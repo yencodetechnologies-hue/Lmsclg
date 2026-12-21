@@ -20,10 +20,10 @@ export function buildStudents(batches, faculty) {
       const mentor = mentors[i % mentors.length]
       out.push({
         id: `STU${String(n + 1).padStart(4, '0')}`,
-        studentId: `KIMS${String(b.year).slice(2)}${String(i + 1).padStart(3, '0')}`,
+        studentId: `YENC${String(b.year).slice(2)}${String(i + 1).padStart(3, '0')}`,
         roll, admissionNo: `ADM/${b.year}/${String(i + 1).padStart(3, '0')}`,
         name, gender: n === 228 ? 'Female' : female ? 'Female' : 'Male',
-        email: n === 228 ? 'student@kims.edu' : `${fn.toLowerCase().replace(/\s+/g, '')}.${roll.replace('-', '')}@students.kims.edu`,
+        email: n === 228 ? 'student@yencode.edu' : `${fn.toLowerCase().replace(/\s+/g, '')}.${roll.replace('-', '')}@students.yencode.edu`,
         mobile: `9${String(Math.floor(r() * 1e9)).padStart(9, '0')}`,
         dob: `${b.year - 18}-${String(1 + Math.floor(r() * 12)).padStart(2, '0')}-${String(1 + Math.floor(r() * 27)).padStart(2, '0')}`,
         bloodGroup: pick(r, blood),

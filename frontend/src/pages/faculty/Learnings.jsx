@@ -20,7 +20,7 @@ const levelTint = { Beginner: 'bg-emerald-50 text-emerald-700', Intermediate: 'b
 
 function MyCme() {
   const toast = useToast()
-  const [prog, setProg] = useLocalStorage('kims.cme', { c1: 100, c2: 72, c3: 45, c4: 76 })
+  const [prog, setProg] = useLocalStorage('yencode.cme', { c1: 100, c2: 72, c3: 45, c4: 76 })
   const done = CME.filter((c) => prog[c.id] >= 100).length
   const hours = CME.reduce((a, c) => a + (c.hours * (prog[c.id] ?? 0)) / 100, 0)
   return (

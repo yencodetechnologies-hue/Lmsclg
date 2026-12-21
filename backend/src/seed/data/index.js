@@ -57,13 +57,13 @@ export function buildSeed() {
 
   // Accounts (demo only — passwords in plain text are NOT acceptable in production)
   const users = [
-    { id: 'U-ADMIN', email: 'admin@kims.edu', password: DEMO_PASSWORDS.admin, role: 'Super Admin', refType: 'staff', refId: null, name: 'Administrator', status: 'Active' },
-    { id: 'U-PRINCIPAL', email: 'principal@kims.edu', password: DEMO_PASSWORDS.principal, role: 'Principal', refType: 'staff', refId: null, name: 'Dr. Ramesh Babu', status: 'Active' },
+    { id: 'U-ADMIN', email: 'admin@yencode.edu', password: DEMO_PASSWORDS.admin, role: 'Super Admin', refType: 'staff', refId: null, name: 'Administrator', status: 'Active' },
+    { id: 'U-PRINCIPAL', email: 'principal@yencode.edu', password: DEMO_PASSWORDS.principal, role: 'Principal', refType: 'staff', refId: null, name: 'Dr. Ramesh Babu', status: 'Active' },
     ...faculty.map((f, i) => ({ id: `U-${f.id}`, email: f.email, password: i === 1 ? DEMO_PASSWORDS.hod : DEMO_PASSWORDS.faculty, role: i === 1 ? 'HOD' : 'Faculty', refType: 'faculty', refId: f.id, name: f.name, status: 'Active' })),
     ...students.map((s) => ({ id: `U-${s.id}`, email: s.email, password: DEMO_PASSWORDS.student, role: 'Student', refType: 'student', refId: s.id, name: s.name, status: 'Active' })),
   ]
-  users.find((u) => u.refId === 'F002').email = 'hod@kims.edu'
-  faculty[1].email = 'hod@kims.edu'
+  users.find((u) => u.refId === 'F002').email = 'hod@yencode.edu'
+  faculty[1].email = 'hod@yencode.edu'
 
   const notifications = [
     { id: 'N-1', title: 'Leave approved', text: 'Your leave request was approved.', link: '/student/leaves', at: `${ymd(addDays(t, -1))}T18:00:00`, audience: { userIds: ['U-STU0229'] }, readBy: [] },
@@ -74,7 +74,7 @@ export function buildSeed() {
   ]
 
   return {
-    version: 3, seededAt: new Date().toISOString(),
+    version: 4, seededAt: new Date().toISOString(),
     settings: { institution: 'Yencode Medical College', academicYear: '2026-27', attendanceThreshold: 75, phases: PHASES, leaveTypes: ['Medical', 'Casual', 'Personal', 'Duty', 'Family'], demoMode: true },
     departments, batches, subjects, faculty, students, timetable, overrides: {},
     courses, chapters, topics, materials, progress,

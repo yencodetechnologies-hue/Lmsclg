@@ -6,15 +6,22 @@ import { buildSeed } from '../data/index.js'
 import { PHASES } from '../data/batches.js'
 import { apiRequest, USE_API } from '../config/api.js'
 
-const KEY = 'kims.db.v3'
+const KEY = 'yencode.db.v4'
+const INSTITUTION = 'Yencode Medical College'
 const ARRAYS = ['departments', 'batches', 'subjects', 'faculty', 'students', 'timetable', 'courses', 'chapters', 'topics', 'materials', 'attendance', 'leaves', 'exams', 'results', 'assignments', 'submissions', 'feeStructures', 'payments', 'announcements', 'notifications', 'conversations', 'users', 'roles', 'correctionRequests', 'activity']
 const OBJECTS = ['overrides', 'progress', 'permissions', 'sessionLogs']
 const SYNC_OBJECTS = [...OBJECTS, 'settings']
 
+function migrateSettings(settings = {}) {
+  const name = settings.institution ?? ''
+  if (!name || /kims/i.test(name)) return { ...settings, institution: INSTITUTION }
+  return settings
+}
+
 export function emptyState(settings = {}) {
   return {
-    version: 3, hydrated: false,
-    settings: { institution: 'Yencode Medical College', academicYear: '', attendanceThreshold: 75, phases: PHASES, leaveTypes: ['Medical', 'Casual', 'Personal', 'Duty', 'Family'], demoMode: false, ...settings },
+    version: 4, hydrated: false,
+    settings: { institution: INSTITUTION, academicYear: '', attendanceThreshold: 75, phases: PHASES, leaveTypes: ['Medical', 'Casual', 'Personal', 'Duty', 'Family'], demoMode: false, ...migrateSettings(settings) },
     ...Object.fromEntries(ARRAYS.map((k) => [k, []])), ...Object.fromEntries(OBJECTS.map((k) => [k, {}])),
   }
 }
@@ -26,7 +33,16 @@ const emit = () => listeners.forEach((l) => l())
 /* ---------- demo-mode persistence ---------- */
 let timer = null, dirty = false
 function load() {
-  try { const raw = localStorage.getItem(KEY); if (raw) { const p = JSON.parse(raw); if (p?.version === 3) return { ...p, hydrated: true } } } catch { /* corrupted — reseed */ }
+  try {
+    const raw = localStorage.getItem(KEY)
+    if (raw) {
+      const p = JSON.parse(raw)
+      if (p?.version === 4 || p?.version === 3) {
+        const settings = migrateSettings(p.settings)
+        return { ...p, version: 4, settings, hydrated: true }
+      }
+    }
+  } catch { /* corrupted — reseed */ }
   return { ...buildSeed(), hydrated: true }
 }
 function write() { clearTimeout(timer); dirty = false; try { localStorage.setItem(KEY, JSON.stringify(state)) } catch (e) { console.warn('Could not save demo data', e) } }
@@ -57,7 +73,7 @@ function sync(prev, next, keys) {
     if (!body) continue
     pendingSyncs++
     queue = queue.then(() => apiRequest('/api/sync', { method: 'POST', body }))
-      .catch((e) => { window.dispatchEvent(new CustomEvent('kims:sync-error', { detail: e.message })); return store.refresh() })
+      .catch((e) => { window.dispatchEvent(new CustomEvent('yencode:sync-error', { detail: e.message })); return store.refresh() })
       .finally(() => { pendingSyncs-- })
   }
 }
@@ -75,8 +91,8 @@ export const store = {
     emit()
   },
   /* API mode */
-  async loadPublic() { if (!USE_API) return; try { const info = await apiRequest('/api/public/info', { token: null }); state = { ...store.getState(), settings: { ...store.getState().settings, ...info.settings }, publicCounts: info.counts }; emit() } catch { /* offline: keep defaults */ } },
-  async loadFromServer() { const data = await apiRequest('/api/bootstrap'); state = { ...emptyState(), ...data, hydrated: true }; emit(); return state },
+  async loadPublic() { if (!USE_API) return; try { const info = await apiRequest('/api/public/info', { token: null }); state = { ...store.getState(), settings: migrateSettings({ ...store.getState().settings, ...info.settings }), publicCounts: info.counts }; emit() } catch { /* offline: keep defaults */ } },
+  async loadFromServer() { const data = await apiRequest('/api/bootstrap'); state = { ...emptyState(), ...data, settings: migrateSettings(data.settings ?? {}), hydrated: true }; emit(); return state },
   async refresh() { if (!USE_API || !state?.hydrated || pendingSyncs > 0) return; try { await queue; await store.loadFromServer() } catch { /* keep current data */ } },
   clear() { if (USE_API) { state = { ...emptyState(state?.settings), publicCounts: state?.publicCounts }; emit() } },
   async reset() {

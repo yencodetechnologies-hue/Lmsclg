@@ -27,8 +27,8 @@ export function AuthProvider({ children }) {
     if (!USE_API) return
     store.loadPublic()
     const onUnauthorized = () => { authService.logout(); setSession(null) }
-    window.addEventListener('kims:unauthorized', onUnauthorized)
-    return () => window.removeEventListener('kims:unauthorized', onUnauthorized)
+    window.addEventListener('yencode:unauthorized', onUnauthorized)
+    return () => window.removeEventListener('yencode:unauthorized', onUnauthorized)
   }, [])
   useEffect(() => {
     if (!USE_API || !session || store.getState().hydrated) return

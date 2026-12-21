@@ -27,11 +27,11 @@ Open http://localhost:5173 and sign in:
 
 | Role | Email | Password |
 |---|---|---|
-| Super Admin | admin@kims.edu | Admin@123 |
-| Faculty | faculty@kims.edu | Faculty@123 |
-| Student | student@kims.edu | Student@123 |
-| Principal | principal@kims.edu | Principal@123 |
-| HOD (Pediatrics) | hod@kims.edu | Hod@123 |
+| Super Admin | admin@yencode.edu | Admin@123 |
+| Faculty | faculty@yencode.edu | Faculty@123 |
+| Student | student@yencode.edu | Student@123 |
+| Principal | principal@yencode.edu | Principal@123 |
+| HOD (Pediatrics) | hod@yencode.edu | Hod@123 |
 
 Other faculty: their email + `Faculty@123`. Other students: email, student ID or roll number + `Student@123`.
 

@@ -17,7 +17,7 @@ export function NotificationProvider({ children }) {
   }, [dismiss])
   const toast = useMemo(() => ({ success: (t) => push('success', t), error: (t) => push('error', t), info: (t) => push('info', t) }), [push])
   // Server refused a change (full-stack mode): tell the user; the data is reloaded from the server
-  useEffect(() => { const h = (e) => push('error', `Not saved: ${e.detail}`); window.addEventListener('kims:sync-error', h); return () => window.removeEventListener('kims:sync-error', h) }, [push])
+  useEffect(() => { const h = (e) => push('error', `Not saved: ${e.detail}`); window.addEventListener('yencode:sync-error', h); return () => window.removeEventListener('yencode:sync-error', h) }, [push])
   return (
     <ToastContext.Provider value={toast}>
       {children}

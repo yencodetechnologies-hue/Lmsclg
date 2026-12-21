@@ -1,7 +1,7 @@
 import { store } from './store.js'
 import { uid } from '../lib/utils.js'
 
-const current = () => { try { return JSON.parse(localStorage.getItem('kims.session') ?? sessionStorage.getItem('kims.session') ?? 'null') } catch { return null } }
+const current = () => { try { return JSON.parse(localStorage.getItem('yencode.session') ?? sessionStorage.getItem('yencode.session') ?? 'null') } catch { return null } }
 export const currentSession = current
 
 export function logActivity(module, action, detail, session = current()) {

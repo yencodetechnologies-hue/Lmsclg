@@ -5,7 +5,7 @@ export const env = {
   nodeEnv: process.env.NODE_ENV ?? 'development',
   clientOrigins: (process.env.CLIENT_ORIGIN ?? 'http://localhost:5173').split(',').map((s) => s.trim()).filter(Boolean),
   dbDriver: process.env.DB_DRIVER ?? 'mongo',
-  mongoUri: process.env.MONGODB_URI ?? 'mongodb://127.0.0.1:27017/kims_methodder',
+  mongoUri: process.env.MONGODB_URI ?? 'mongodb://127.0.0.1:27017/yencode_lms',
   jwtSecret: process.env.JWT_SECRET ?? 'dev-secret-change-me',
   jwtExpiresIn: process.env.JWT_EXPIRES_IN ?? '7d',
   autoSeed: (process.env.AUTO_SEED ?? 'true') === 'true',

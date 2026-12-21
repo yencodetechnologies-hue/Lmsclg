@@ -1,4 +1,4 @@
-import { Eye, EyeOff, GraduationCap, LogIn, ShieldCheck, Stethoscope } from 'lucide-react'
+import { Building2, Eye, EyeOff, GraduationCap, LogIn, ShieldCheck, Stethoscope, UserRoundCog } from 'lucide-react'
 import { useState } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../hooks/useAuth.js'
@@ -8,9 +8,11 @@ import { useStore } from '../../hooks/useStore.js'
 import { USE_API } from '../../config/api.js'
 
 const demo = [
-  { role: 'Super Admin', email: 'admin@kims.edu', password: DEMO_PASSWORDS.admin, icon: ShieldCheck, tint: 'bg-p-blue' },
-  { role: 'Faculty', email: 'faculty@kims.edu', password: DEMO_PASSWORDS.faculty, icon: Stethoscope, tint: 'bg-p-green' },
-  { role: 'Student', email: 'student@kims.edu', password: DEMO_PASSWORDS.student, icon: GraduationCap, tint: 'bg-p-yellow' },
+  { role: 'Super Admin', email: 'admin@yencode.edu', password: DEMO_PASSWORDS.admin, icon: ShieldCheck, tint: 'bg-p-blue' },
+  { role: 'Principal', email: 'principal@yencode.edu', password: DEMO_PASSWORDS.principal, icon: Building2, tint: 'bg-p-trend' },
+  { role: 'HOD', email: 'hod@yencode.edu', password: DEMO_PASSWORDS.hod, icon: UserRoundCog, tint: 'bg-p-peach' },
+  { role: 'Faculty', email: 'faculty@yencode.edu', password: DEMO_PASSWORDS.faculty, icon: Stethoscope, tint: 'bg-p-green' },
+  { role: 'Student', email: 'student@yencode.edu', password: DEMO_PASSWORDS.student, icon: GraduationCap, tint: 'bg-p-yellow' },
 ]
 
 export default function Login() {
@@ -68,7 +70,7 @@ export default function Login() {
           <p className="mt-1 text-slate-500">Use your email, employee ID or student ID.</p>
           <form onSubmit={submit} className="mt-7 space-y-4" noValidate>
             <label className="block"><span className="label">Email / Employee ID / Student ID</span>
-              <input className="input" autoComplete="username" value={id} onChange={(e) => setId(e.target.value)} placeholder="e.g. faculty@kims.edu or KIMS23001" required /></label>
+              <input className="input" autoComplete="username" value={id} onChange={(e) => setId(e.target.value)} placeholder="e.g. faculty@yencode.edu or YENC23001" required /></label>
             <label className="block"><span className="label">Password</span>
               <span className="relative block">
                 <input className="input pr-11" type={show ? 'text' : 'password'} autoComplete="current-password" value={pw} onChange={(e) => setPw(e.target.value)} required />
@@ -85,7 +87,7 @@ export default function Login() {
           {db.settings.demoMode && (
             <div className="mt-8">
               <p className="mb-3 text-xs font-bold uppercase tracking-wider text-slate-400">Demo accounts — tap to sign in</p>
-              <div className="grid gap-2.5 sm:grid-cols-3">
+              <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
                 {demo.map((d) => { const I = d.icon; return (
                   <button key={d.role} onClick={(e) => submit(e, d)} disabled={busy} className={`rounded-2xl ${d.tint} p-3.5 text-left transition hover:-translate-y-0.5 hover:shadow-md`}>
                     <I size={20} className="text-pine" /><p className="mt-2 font-bold text-pine">{d.role}</p><p className="truncate text-xs text-slate-600">{d.email}</p><p className="text-xs text-slate-500">{d.password}</p>

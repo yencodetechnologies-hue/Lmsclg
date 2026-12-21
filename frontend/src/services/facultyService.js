@@ -13,7 +13,7 @@ export const facultyService = {
     const dep = s.departments.find((d) => d.id === data.departmentId)
     const [firstName, ...rest] = data.name.replace(/^Dr\.?\s*/i, '').trim().split(/\s+/)
     const f = {
-      id: `F${String(seq).padStart(3, '0')}`, employeeId: data.employeeId || `KIMS-${dep?.code ?? 'GEN'}-${String(500 + seq).padStart(4, '0')}`,
+      id: `F${String(seq).padStart(3, '0')}`, employeeId: data.employeeId || `YENC-${dep?.code ?? 'GEN'}-${String(500 + seq).padStart(4, '0')}`,
       title: 'Dr.', firstName, lastName: rest.join(' '),
       subjectIds: [], batchIds: [], qualifications: [], languages: ['English'], photo: null, status: 'Active', country: 'India',
       ...data, name: `Dr. ${data.name.replace(/^Dr\.?\s*/i, '').trim()}`,

@@ -13,9 +13,11 @@ import { DEMO_PASSWORDS } from '../../data/index.js'
 import { portalFor } from '../../data/permissions.js'
 
 const DEMO = [
-  { label: 'Super Admin', email: 'admin@kims.edu', password: DEMO_PASSWORDS.admin },
-  { label: 'Faculty', email: 'faculty@kims.edu', password: DEMO_PASSWORDS.faculty },
-  { label: 'Student', email: 'student@kims.edu', password: DEMO_PASSWORDS.student },
+  { label: 'Super Admin', email: 'admin@yencode.edu', password: DEMO_PASSWORDS.admin },
+  { label: 'Principal', email: 'principal@yencode.edu', password: DEMO_PASSWORDS.principal },
+  { label: 'HOD', email: 'hod@yencode.edu', password: DEMO_PASSWORDS.hod },
+  { label: 'Faculty', email: 'faculty@yencode.edu', password: DEMO_PASSWORDS.faculty },
+  { label: 'Student', email: 'student@yencode.edu', password: DEMO_PASSWORDS.student },
 ]
 
 export default function UserMenu() {

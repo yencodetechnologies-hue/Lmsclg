@@ -11,8 +11,8 @@ export function buildFees(batches, students) {
   students.forEach((s) => {
     const total = 460000, x = r()
     const method = ['UPI', 'Bank transfer', 'Card', 'Demand draft'][Math.floor(r() * 4)]
-    if (x < 0.7) payments.push({ id: `PAY-${rc}`, receiptNo: `KIMS/R/${rc++}`, studentId: s.id, structureId: `FS-${s.batchId.slice(2)}`, amount: total, method, date: ymd(addDays(t, -Math.floor(r() * 80) - 10)), note: 'Full payment' })
-    else if (x < 0.9) payments.push({ id: `PAY-${rc}`, receiptNo: `KIMS/R/${rc++}`, studentId: s.id, structureId: `FS-${s.batchId.slice(2)}`, amount: 230000, method, date: ymd(addDays(t, -Math.floor(r() * 80) - 10)), note: 'First instalment' })
+    if (x < 0.7) payments.push({ id: `PAY-${rc}`, receiptNo: `YENC/R/${rc++}`, studentId: s.id, structureId: `FS-${s.batchId.slice(2)}`, amount: total, method, date: ymd(addDays(t, -Math.floor(r() * 80) - 10)), note: 'Full payment' })
+    else if (x < 0.9) payments.push({ id: `PAY-${rc}`, receiptNo: `YENC/R/${rc++}`, studentId: s.id, structureId: `FS-${s.batchId.slice(2)}`, amount: 230000, method, date: ymd(addDays(t, -Math.floor(r() * 80) - 10)), note: 'First instalment' })
   })
   return { feeStructures: structures, payments }
 }

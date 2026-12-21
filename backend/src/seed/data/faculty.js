@@ -7,10 +7,10 @@ export const buildFaculty = () => facultyNames.map(([fn, ln, g], i) => {
   const dep = order[i]
   return {
     id: `F${String(i + 1).padStart(3, '0')}`,
-    employeeId: `KIMS-${dep.toUpperCase()}-${String(101 + i * 7).padStart(4, '0')}`,
+    employeeId: `YENC-${dep.toUpperCase()}-${String(101 + i * 7).padStart(4, '0')}`,
     title: 'Dr.', firstName: fn, lastName: ln, name: `Dr. ${fn} ${ln}`, gender: g === 'M' ? 'Male' : 'Female',
     designation: i === 0 ? 'Consultant Pediatrician & Associate Professor' : designations[i % designations.length],
-    email: i === 0 ? 'faculty@kims.edu' : `${fn.toLowerCase()}.${ln.toLowerCase()}@kims.edu`,
+    email: i === 0 ? 'faculty@yencode.edu' : `${fn.toLowerCase()}.${ln.toLowerCase()}@yencode.edu`,
     mobile: `98${String(41000000 + i * 13579).slice(0, 8)}`,
     departmentId: `dep-${dep}`,
     qualifications: i % 5 === 4 ? ['MBBS', 'DNB'] : ['MBBS', 'MD'],

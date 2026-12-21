@@ -7,7 +7,7 @@ const nextIds = (s, batch) => {
   const inBatch = s.students.filter((x) => x.batchId === batch.id)
   const n = Math.max(0, ...inBatch.map((x) => +x.roll.split('-')[1] || 0)) + 1
   const seq = Math.max(0, ...s.students.map((x) => +x.id.slice(3) || 0)) + 1
-  return { id: `STU${String(seq).padStart(4, '0')}`, roll: `${batch.year}-${String(n).padStart(4, '0')}`, studentId: `KIMS${String(batch.year).slice(2)}${String(n).padStart(3, '0')}`, admissionNo: `ADM/${batch.year}/${String(n).padStart(3, '0')}` }
+  return { id: `STU${String(seq).padStart(4, '0')}`, roll: `${batch.year}-${String(n).padStart(4, '0')}`, studentId: `YENC${String(batch.year).slice(2)}${String(n).padStart(3, '0')}`, admissionNo: `ADM/${batch.year}/${String(n).padStart(3, '0')}` }
 }
 
 export const studentService = {

@@ -15,6 +15,14 @@ if (env.autoSeed) {
       console.log('Empty database — loading demo data…')
       const r = await seedDatabase({ drop: false })
       console.log(`Seeded ${r.students} students, ${r.faculty} faculty, ${r.users} users`)
+    } else {
+      const { getDb } = await import('./db/index.js')
+      const db = getDb()
+      const settings = (await db.kvGet('settings')) ?? {}
+      if (!settings.institution || /kims/i.test(settings.institution)) {
+        await db.kvSet('settings', { ...settings, institution: 'Yencode Medical College' })
+        console.log('Updated institution name to Yencode Medical College')
+      }
     }
   } catch (err) {
     console.error('Auto-seed failed (API stays up):', err?.message ?? err)
